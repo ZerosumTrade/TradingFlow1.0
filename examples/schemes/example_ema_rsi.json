@@ -1,0 +1,76 @@
+{
+  "format": "tradingflow.scheme.v1",
+  "exported_at": "2026-12-24T00:00:00Z",
+  "scheme": {
+    "schema_version": 1,
+    "id": "example_ema_rsi",
+    "name": "示例 · EMA+RSI 趋势跟随",
+    "description": "导入示例：EMA(9) 上穿/下穿 EMA(21)，RSI(14) 过滤方向，量比(20) 确认参与。仅用于学习方案格式与回测流程，不构成投资建议。",
+    "enabled": true,
+    "timeframe": "5m",
+    "symbols": ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"],
+    "tags": ["示例", "EMA", "RSI", "趋势"],
+    "factors": [
+      {
+        "id": "ema_fast",
+        "name": "快线 EMA(9)",
+        "kind": "builtin",
+        "indicator": "ema",
+        "params": {"period": 9, "source": "close"},
+        "enabled": true
+      },
+      {
+        "id": "ema_slow",
+        "name": "慢线 EMA(21)",
+        "kind": "builtin",
+        "indicator": "ema",
+        "params": {"period": 21, "source": "close"},
+        "enabled": true
+      },
+      {
+        "id": "rsi14",
+        "name": "RSI(14)",
+        "kind": "builtin",
+        "indicator": "rsi",
+        "params": {"period": 14, "source": "close"},
+        "enabled": true
+      },
+      {
+        "id": "vol_ratio",
+        "name": "量比(20)",
+        "kind": "builtin",
+        "indicator": "volume_ratio",
+        "params": {"period": 20},
+        "enabled": true
+      }
+    ],
+    "signals": {
+      "long_entry": {
+        "all": [
+          {"left": "ema_fast", "op": "cross_above", "right": {"factor": "ema_slow"}},
+          {"left": "rsi14", "op": ">=", "right": 50},
+          {"left": "vol_ratio", "op": ">=", "right": 1.0}
+        ]
+      },
+      "short_entry": {
+        "all": [
+          {"left": "ema_fast", "op": "cross_below", "right": {"factor": "ema_slow"}},
+          {"left": "rsi14", "op": "<=", "right": 50},
+          {"left": "vol_ratio", "op": ">=", "right": 1.0}
+        ]
+      },
+      "long_exit": {
+        "any": [
+          {"left": "ema_fast", "op": "cross_below", "right": {"factor": "ema_slow"}},
+          {"left": "rsi14", "op": "<=", "right": 42}
+        ]
+      },
+      "short_exit": {
+        "any": [
+          {"left": "ema_fast", "op": "cross_above", "right": {"factor": "ema_slow"}},
+          {"left": "rsi14", "op": ">=", "right": 58}
+        ]
+      }
+    }
+  }
+}

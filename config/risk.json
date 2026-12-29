@@ -1,0 +1,17 @@
+{
+  "max_order_notional": 30000.0,
+  "max_position_notional": 60000.0,
+  "max_drawdown_pct": 18.0,
+  "stop_loss_enabled": true,
+  "stop_loss_pct": 2.0,
+  "take_profit_enabled": true,
+  "take_profit_pct": 3.0,
+  "circuit_breaker_enabled": true,
+  "max_consecutive_losses": 7,
+  "max_orders_per_minute": 30,
+  "max_orders_per_second": 24,
+  "max_price_deviation_pct": 1.5,
+  "min_order_notional": 5.0,
+  "breaker_cooldown_seconds": 300,
+  "locked": false
+}

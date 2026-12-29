@@ -1,0 +1,10 @@
+# TradingFlow 运行时最小依赖（源码运行；绿色版/安装包自带运行时，无需安装）
+# Python 3.9+ / Windows 10/11 x64
+#
+# PySide6：原生桌面界面（Qt Widgets，默认 `python main.py` 直接启动原生窗口）。
+# 绿色版/安装包已自带 Qt 运行库与平台插件，终端用户无需安装。
+PySide6==6.8.3
+#
+# websockets 为可选增强：OKX 公共 WebSocket（use_websocket=true）使用；
+# 未安装或连接失败时自动降级为 REST 轮询，不影响回测 / Paper / 原生界面。
+websockets==13.1

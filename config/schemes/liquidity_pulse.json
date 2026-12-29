@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "liquidity_pulse",
+  "name": "资金脉冲·极值反转",
+  "description": "外部 Python 指标「资金脉冲」：量价资金流、动量与成交量异常合成脉冲。脉冲上穿 +20 表示资金过热（做空），下穿 -20 表示恐慌流出衰竭（做多），脉冲回归 0 轴离场；阈值经合成行情回测调校。",
+  "enabled": true,
+  "timeframe": "5m",
+  "symbols": ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "DOGE-USDT-SWAP"],
+  "tags": ["资金流", "量价", "外部指标", "反转"],
+  "factors": [
+    {
+      "id": "pulse",
+      "name": "资金脉冲(8,20)",
+      "kind": "external",
+      "indicator": "smart_money_pulse",
+      "params": {"period": 8, "volume_window": 20},
+      "enabled": true
+    }
+  ],
+  "signals": {
+    "long_entry": {
+      "all": [
+        {"left": "pulse", "op": "cross_below", "right": -20}
+      ]
+    },
+    "short_entry": {
+      "all": [
+        {"left": "pulse", "op": "cross_above", "right": 20}
+      ]
+    },
+    "long_exit": {
+      "all": [
+        {"left": "pulse", "op": "cross_above", "right": 0}
+      ]
+    },
+    "short_exit": {
+      "all": [
+        {"left": "pulse", "op": "cross_below", "right": 0}
+      ]
+    }
+  },
+  "tags_note": "外部指标演示方案，仅用于功能展示，不构成投资建议。"
+}

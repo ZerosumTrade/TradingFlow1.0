@@ -1,0 +1,16 @@
+{
+  "app_name": "TradingFlow",
+  "tagline": "TradingFlow 交易终端",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "mode": "live",
+  "window": {
+    "width": 1536,
+    "height": 900
+  },
+  "log_level": "INFO",
+  "log_max_bytes": 4194304,
+  "log_backup_count": 2,
+  "default_scheme": "mean_reversion",
+  "auto_run_first_backtest": true
+}

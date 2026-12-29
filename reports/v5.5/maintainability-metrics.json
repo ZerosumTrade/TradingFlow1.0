@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-29",
+  "version": "v5.5",
+  "modules": 131,
+  "lines": 101951,
+  "classes": 200,
+  "functions": 4185,
+  "typed_args_pct": 99.2,
+  "module_docstrings_pct": 100.0,
+  "public_docs_pct": 35.9,
+  "modules_with_all": 88,
+  "modules_without_all": 43,
+  "import_edges": 401,
+  "modules_with_internal_imports": 104,
+  "import_cycles": 6,
+  "fan_in_top": {
+    "native.theme": 35,
+    "utils": 26,
+    "timeframes": 22,
+    "native.widgets": 21,
+    "live.errors": 18,
+    "native.bridge": 17,
+    "indicators.custom_formula": 10,
+    "contracts.strategy": 9
+  },
+  "fan_out_top": {
+    "services.controller": 28,
+    "native.main_window": 15,
+    "native.chart": 13,
+    "native.studio": 11,
+    "app": 10
+  },
+  "functions_over_100_lines": 113,
+  "functions_over_150_lines": 48,
+  "largest_function_lines": 370,
+  "duplicate_top_level_names": 55,
+  "api_routes": 49,
+  "bridge_methods": 73,
+  "tests": {
+    "pytest_passed": 1276,
+    "pytest_seconds": 155.06,
+    "shell_passed": 915,
+    "shell_total": 915,
+    "test_functions": 986,
+    "test_lines": 36719,
+    "split_test_files": 15,
+    "split_test_cases": 293,
+    "modules_directly_referenced_by_tests": 97
+  },
+  "packages": {
+    "native": {
+      "files": 53,
+      "lines": 53947
+    },
+    "indicators": {
+      "files": 15,
+      "lines": 14941
+    },
+    "services": {
+      "files": 13,
+      "lines": 8687
+    },
+    "adapters": {
+      "files": 6,
+      "lines": 7159
+    },
+    "backtest": {
+      "files": 8,
+      "lines": 4113
+    },
+    "factors": {
+      "files": 6,
+      "lines": 2863
+    },
+    "live": {
+      "files": 6,
+      "lines": 2413
+    },
+    "datasources": {
+      "files": 5,
+      "lines": 1756
+    },
+    "risk": {
+      "files": 3,
+      "lines": 1248
+    },
+    "api": {
+      "files": 2,
+      "lines": 992
+    },
+    "contracts": {
+      "files": 2,
+      "lines": 526
+    }
+  },
+  "scores": {
+    "interface_consistency": 78,
+    "maintainability": 72,
+    "maintenance_difficulty": 28,
+    "new_feature_feasibility": 78,
+    "dimensions": {
+      "module_complexity": {
+        "weight": 20,
+        "score": 11
+      },
+      "interface_consistency": {
+        "weight": 20,
+        "score": 14
+      },
+      "dependency_structure": {
+        "weight": 15,
+        "score": 11
+      },
+      "test_safety": {
+        "weight": 20,
+        "score": 17
+      },
+      "documentation": {
+        "weight": 10,
+        "score": 8
+      },
+      "extensibility": {
+        "weight": 15,
+        "score": 11
+      }
+    }
+  },
+  "limits": [
+    "no line coverage tool installed",
+    "no git repo; snapshot/AST comparison used",
+    "UI verification is offscreen/shell harness, not manual multi-monitor",
+    "score is rubric-based engineering estimate, not a statistical guarantee"
+  ]
+}

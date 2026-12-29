@@ -1,0 +1,32 @@
+{
+  "external": [
+    {
+      "id": "smart_money_pulse",
+      "name": "资金脉冲",
+      "description": "独立外部 Python 指标程序：结合量价位置、动量与成交量异常，输出标准化脉冲值。",
+      "kind": "python_worker",
+      "script": "examples/indicators/smart_money_pulse.py",
+      "params": [
+        {
+          "name": "period",
+          "label": "脉冲平滑周期",
+          "type": "int",
+          "default": 8,
+          "min": 2,
+          "max": 40,
+          "step": 1
+        },
+        {
+          "name": "volume_window",
+          "label": "量能观察窗口",
+          "type": "int",
+          "default": 20,
+          "min": 5,
+          "max": 80,
+          "step": 1
+        }
+      ],
+      "timeout_sec": 8
+    }
+  ]
+}

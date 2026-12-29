@@ -1,0 +1,646 @@
+{
+  "started_at": "2026-12-29T00:09:54+0800",
+  "root": "E:\\Workcore\\polaris-quant",
+  "python": "3.9.0 (tags/v3.9.0:9cf6752, Oct  5 2020, 15:34:40) [MSC v.1927 64 bit (AMD64)]",
+  "executable": "E:\\Workcore\\polaris-quant\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "items": {
+    "imports": {
+      "status": "ok",
+      "modules": {
+        "polaris.services.controller": {
+          "count": 3,
+          "min": 0.16450779999999998,
+          "max": 0.1684733,
+          "mean": 0.1664686333333333,
+          "p50": 0.1664248,
+          "p95": 0.16826844999999999,
+          "samples": [
+            0.1664248,
+            0.1684733,
+            0.16450779999999998
+          ]
+        },
+        "polaris.backtest.engine": {
+          "count": 3,
+          "min": 0.029268500000000003,
+          "max": 0.0353448,
+          "mean": 0.031698333333333335,
+          "p50": 0.0304817,
+          "p95": 0.034858490000000006,
+          "samples": [
+            0.0353448,
+            0.029268500000000003,
+            0.0304817
+          ]
+        },
+        "polaris.native.studio": {
+          "count": 3,
+          "min": 0.31310950000000004,
+          "max": 0.33045810000000003,
+          "mean": 0.32157100000000005,
+          "p50": 0.3211454,
+          "p95": 0.32952683000000005,
+          "samples": [
+            0.33045810000000003,
+            0.3211454,
+            0.31310950000000004
+          ]
+        },
+        "polaris.native.strategy_lab": {
+          "count": 3,
+          "min": 0.2862377,
+          "max": 0.2923576,
+          "mean": 0.2898849333333333,
+          "p50": 0.2910595,
+          "p95": 0.29222779,
+          "samples": [
+            0.2862377,
+            0.2923576,
+            0.2910595
+          ]
+        },
+        "polaris.services.ai_studio": {
+          "count": 3,
+          "min": 0.1684419,
+          "max": 0.1725411,
+          "mean": 0.1710014333333333,
+          "p50": 0.1720213,
+          "p95": 0.17248912,
+          "samples": [
+            0.1720213,
+            0.1684419,
+            0.1725411
+          ]
+        }
+      },
+      "repeats": 3,
+      "method": "fresh subprocess perf_counter around import only; no PySide6 QApplication",
+      "wall_seconds": 4.3088457
+    },
+    "cache": {
+      "status": "ok",
+      "source": "E:\\Workcore\\polaris-quant\\release\\PolarisQuant-portable\\data\\klines_cache\\okx\\BTC-USDT-SWAP",
+      "bars": 246654,
+      "csv_bytes": 13278719,
+      "repeats": 5,
+      "full_load": {
+        "count": 5,
+        "min": 0.5749338000000002,
+        "max": 0.6150261000000001,
+        "mean": 0.59174722,
+        "p50": 0.5788998000000003,
+        "p95": 0.6145418400000001,
+        "samples": [
+          0.6126048,
+          0.6150261000000001,
+          0.5772715999999996,
+          0.5749338000000002,
+          0.5788998000000003
+        ]
+      },
+      "tail_1500": {
+        "count": 5,
+        "min": 0.005198299999999989,
+        "max": 0.006283100000000097,
+        "mean": 0.00563684000000011,
+        "p50": 0.005481200000000186,
+        "p95": 0.00618716000000008,
+        "samples": [
+          0.005803400000000014,
+          0.005198299999999989,
+          0.006283100000000097,
+          0.005418200000000262,
+          0.005481200000000186
+        ]
+      },
+      "live_load_1500": {
+        "count": 5,
+        "min": 0.004247599999999796,
+        "max": 0.005097599999999147,
+        "mean": 0.0047113599999997645,
+        "p50": 0.004802999999999891,
+        "p95": 0.005074539999999317,
+        "samples": [
+          0.004426299999999994,
+          0.004247599999999796,
+          0.004982299999999995,
+          0.004802999999999891,
+          0.005097599999999147
+        ]
+      },
+      "live_save_1500": {
+        "count": 5,
+        "min": 0.012470900000000285,
+        "max": 0.014006699999999928,
+        "mean": 0.013321760000000094,
+        "p50": 0.013445900000000677,
+        "p95": 0.013930899999999902,
+        "samples": [
+          0.014006699999999928,
+          0.012470900000000285,
+          0.013627699999999798,
+          0.01305759999999978,
+          0.013445900000000677
+        ]
+      },
+      "full_live_view": {
+        "count": 5,
+        "min": 1.3023495999999994,
+        "max": 1.4055187999999998,
+        "mean": 1.3392111199999999,
+        "p50": 1.3334507000000002,
+        "p95": 1.3936335999999998,
+        "samples": [
+          1.3460928,
+          1.4055187999999998,
+          1.3334507000000002,
+          1.3023495999999994,
+          1.3086436999999993
+        ]
+      },
+      "stats": {
+        "loads": 10,
+        "hits": 10,
+        "misses": 0,
+        "corrupt": 0,
+        "saves": 0,
+        "migrations": 0,
+        "tail_reads": 5,
+        "hits_tail": 5,
+        "live_loads": 10,
+        "live_hits": 10,
+        "live_misses": 0,
+        "live_saves": 5,
+        "csv_loads": 10,
+        "json_loads": 0
+      },
+      "sha256_source_csv": "086058fd96917243a00ed812751b6ebdb238419c4f693267019a19d46afc442e",
+      "wall_seconds": 10.508522899999999
+    },
+    "backtests": {
+      "status": "ok",
+      "cases": {
+        "600_bars_1_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 0.06609569999999998,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 34119680,
+              "symbols": 1,
+              "bars": 600,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.06476739999999997,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 34279424,
+              "symbols": 1,
+              "bars": 600,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.06133630000000001,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 34279424,
+              "symbols": 1,
+              "bars": 600,
+              "trade_count": 3,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 0.06133630000000001,
+            "max": 0.06609569999999998,
+            "mean": 0.06406646666666665,
+            "p50": 0.06476739999999997,
+            "p95": 0.06596286999999998,
+            "samples": [
+              0.06609569999999998,
+              0.06476739999999997,
+              0.06133630000000001
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 698850,
+            "process_peak_rss_bytes": 35581952
+          },
+          "trade_count": 3
+        },
+        "600_bars_3_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 0.14917590000000003,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 35614720,
+              "symbols": 3,
+              "bars": 600,
+              "trade_count": 5,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.15205950000000001,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 35774464,
+              "symbols": 3,
+              "bars": 600,
+              "trade_count": 5,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.15345889999999995,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 35790848,
+              "symbols": 3,
+              "bars": 600,
+              "trade_count": 5,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 0.14917590000000003,
+            "max": 0.15345889999999995,
+            "mean": 0.15156476666666666,
+            "p50": 0.15205950000000001,
+            "p95": 0.15331895999999995,
+            "samples": [
+              0.14917590000000003,
+              0.15205950000000001,
+              0.15345889999999995
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 1481565,
+            "process_peak_rss_bytes": 37781504
+          },
+          "trade_count": 5
+        },
+        "1500_bars_1_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 0.14694129999999994,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 37781504,
+              "symbols": 1,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.1456077,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 37781504,
+              "symbols": 1,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.1462694,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 37781504,
+              "symbols": 1,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 0.1456077,
+            "max": 0.14694129999999994,
+            "mean": 0.14627279999999998,
+            "p50": 0.1462694,
+            "p95": 0.14687410999999995,
+            "samples": [
+              0.14694129999999994,
+              0.1456077,
+              0.1462694
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 1744704,
+            "process_peak_rss_bytes": 38735872
+          },
+          "trade_count": 3
+        },
+        "1500_bars_3_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 0.3541121999999999,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 39374848,
+              "symbols": 3,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.35721930000000013,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 39374848,
+              "symbols": 3,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.3573499,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 39374848,
+              "symbols": 3,
+              "bars": 1500,
+              "trade_count": 3,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 0.3541121999999999,
+            "max": 0.3573499,
+            "mean": 0.35622713333333333,
+            "p50": 0.35721930000000013,
+            "p95": 0.35733684,
+            "samples": [
+              0.3541121999999999,
+              0.35721930000000013,
+              0.3573499
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 3719550,
+            "process_peak_rss_bytes": 43982848
+          },
+          "trade_count": 3
+        },
+        "5000_bars_1_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 0.48318949999999994,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 43982848,
+              "symbols": 1,
+              "bars": 5000,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.49799039999999994,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 43982848,
+              "symbols": 1,
+              "bars": 5000,
+              "trade_count": 3,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 0.4789526999999998,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 43982848,
+              "symbols": 1,
+              "bars": 5000,
+              "trade_count": 3,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 0.4789526999999998,
+            "max": 0.49799039999999994,
+            "mean": 0.4867108666666666,
+            "p50": 0.48318949999999994,
+            "p95": 0.49651030999999995,
+            "samples": [
+              0.48318949999999994,
+              0.49799039999999994,
+              0.4789526999999998
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 5445618,
+            "process_peak_rss_bytes": 49848320
+          },
+          "trade_count": 3
+        },
+        "5000_bars_3_symbols": {
+          "runs": [
+            {
+              "duration_seconds": 1.1542266999999997,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 51011584,
+              "symbols": 3,
+              "bars": 5000,
+              "trade_count": 18,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 1.1463165999999996,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 51011584,
+              "symbols": 3,
+              "bars": 5000,
+              "trade_count": 18,
+              "equity_points": 400
+            },
+            {
+              "duration_seconds": 1.1471804999999993,
+              "tracemalloc_peak_bytes": null,
+              "process_peak_rss_bytes": 51011584,
+              "symbols": 3,
+              "bars": 5000,
+              "trade_count": 18,
+              "equity_points": 400
+            }
+          ],
+          "duration": {
+            "count": 3,
+            "min": 1.1463165999999996,
+            "max": 1.1542266999999997,
+            "mean": 1.1492412666666663,
+            "p50": 1.1471804999999993,
+            "p95": 1.1535220799999997,
+            "samples": [
+              1.1542266999999997,
+              1.1463165999999996,
+              1.1471804999999993
+            ]
+          },
+          "memory": {
+            "tracemalloc_peak_bytes": 11706476,
+            "process_peak_rss_bytes": 65626112
+          },
+          "trade_count": 18
+        }
+      },
+      "method": "preloaded synthetic, warm indicator registry, 3 timed runs + 1 tracemalloc run",
+      "wall_seconds": 12.6329125
+    },
+    "optimization": {
+      "status": "ok",
+      "repeats": 3,
+      "bars_per_symbol": 1500,
+      "symbols": 1,
+      "dimensions": 1,
+      "requested_max_trials": 12,
+      "actual_trials": [
+        12,
+        12,
+        12
+      ],
+      "duration": {
+        "count": 3,
+        "min": 1.7356878999999985,
+        "max": 1.7616684000000014,
+        "mean": 1.7482461999999994,
+        "p50": 1.7473822999999982,
+        "p95": 1.760239790000001,
+        "samples": [
+          1.7356878999999985,
+          1.7473822999999982,
+          1.7616684000000014
+        ]
+      },
+      "trials_per_second": [
+        6.913685346311402,
+        6.867415333210147,
+        6.811724612872656
+      ],
+      "wall_seconds": 5.253276100000001
+    },
+    "portfolio": {
+      "status": "ok",
+      "legs": 3,
+      "bars_per_leg": 1500,
+      "duration": {
+        "count": 3,
+        "min": 0.44939580000000134,
+        "max": 0.4538726000000004,
+        "mean": 0.45151306666666713,
+        "p50": 0.45127079999999964,
+        "p95": 0.45361242000000035,
+        "samples": [
+          0.4538726000000004,
+          0.44939580000000134,
+          0.45127079999999964
+        ]
+      },
+      "trade_count": 0,
+      "wall_seconds": 1.3740465999999998
+    },
+    "replay": {
+      "status": "ok",
+      "input_events": 10000,
+      "aggregated_bars": 2000,
+      "trade_count": 0,
+      "duration": {
+        "count": 3,
+        "min": 0.20950269999999804,
+        "max": 0.2117892000000019,
+        "mean": 0.21043553333333284,
+        "p50": 0.21001469999999856,
+        "p95": 0.21161175000000157,
+        "samples": [
+          0.2117892000000019,
+          0.20950269999999804,
+          0.21001469999999856
+        ]
+      },
+      "events_per_second": {
+        "count": 3,
+        "min": 47216.76081688731,
+        "max": 47732.08173450793,
+        "mean": 47521.519023475616,
+        "p50": 47615.714519031615,
+        "p95": 47720.44501296029,
+        "samples": [
+          47216.76081688731,
+          47732.08173450793,
+          47615.714519031615
+        ]
+      },
+      "wall_seconds": 0.6440669999999997
+    },
+    "qt": {
+      "status": "ok",
+      "qpa": "offscreen",
+      "window_visible": false,
+      "window_size": [
+        1536,
+        864
+      ],
+      "chart_size": [
+        970,
+        485
+      ],
+      "bars": 1518,
+      "smc_labels": 195,
+      "full_paint_ms": {
+        "count": 8,
+        "min": 16.712600000001743,
+        "max": 29.287000000000063,
+        "mean": 19.04741249999997,
+        "p50": 17.67049999999948,
+        "p95": 25.647314999999786,
+        "samples": [
+          29.287000000000063,
+          18.88789999999929,
+          17.553499999998223,
+          16.712600000001743,
+          17.787500000000733,
+          17.539400000000427,
+          16.759900000000272,
+          17.85149999999902
+        ]
+      },
+      "hover_ms": {
+        "count": 8,
+        "min": 2.070100000000963,
+        "max": 3.366099999997374,
+        "mean": 2.4614999999998943,
+        "p50": 2.351399999998449,
+        "p95": 3.1537549999990584,
+        "samples": [
+          3.366099999997374,
+          2.759400000002188,
+          2.070100000000963,
+          2.3719999999975983,
+          2.084299999999928,
+          2.499300000000204,
+          2.2100000000015996,
+          2.3307999999993
+        ]
+      },
+      "pan_event_paint_ms": {
+        "count": 12,
+        "min": 2.581100000000447,
+        "max": 3.955799999999954,
+        "mean": 3.0397583333338454,
+        "p50": 2.9062000000017463,
+        "p95": 3.7499900000002024,
+        "samples": [
+          3.955799999999954,
+          2.8642999999988206,
+          2.7018000000005316,
+          2.675700000001058,
+          3.0315000000022962,
+          3.5816000000004067,
+          2.9142000000028645,
+          2.581100000000447,
+          3.0791000000007784,
+          2.898200000000628,
+          2.8253999999989787,
+          3.368399999999383
+        ]
+      },
+      "right_offset": 20.57142857142857,
+      "dragging": false,
+      "method": "adapted reference _probe_v521.py; offscreen, show=False, direct QMouseEvent + QWidget.grab",
+      "wall_seconds": 5.945065800000002
+    }
+  },
+  "finished_at": "2026-12-29T00:11:26+0800"
+}

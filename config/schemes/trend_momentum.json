@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "trend_momentum",
+  "name": "趋势共振",
+  "description": "EMA 快慢线交叉确认方向，RSI 过滤强弱，量比确认资金参与。经典趋势跟随结构。",
+  "enabled": true,
+  "timeframe": "5m",
+  "symbols": ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "DOGE-USDT-SWAP"],
+  "tags": ["趋势", "EMA", "RSI", "量能"],
+  "factors": [
+    {
+      "id": "ema_fast",
+      "name": "快线 EMA(9)",
+      "kind": "builtin",
+      "indicator": "ema",
+      "params": {"period": 9, "source": "close"},
+      "enabled": true
+    },
+    {
+      "id": "ema_slow",
+      "name": "慢线 EMA(21)",
+      "kind": "builtin",
+      "indicator": "ema",
+      "params": {"period": 21, "source": "close"},
+      "enabled": true
+    },
+    {
+      "id": "rsi14",
+      "name": "RSI(14)",
+      "kind": "builtin",
+      "indicator": "rsi",
+      "params": {"period": 14, "source": "close"},
+      "enabled": true
+    },
+    {
+      "id": "vol_ratio",
+      "name": "量比(20)",
+      "kind": "builtin",
+      "indicator": "volume_ratio",
+      "params": {"period": 20},
+      "enabled": true
+    },
+    {
+      "id": "atr14",
+      "name": "ATR(14)",
+      "kind": "builtin",
+      "indicator": "atr",
+      "params": {"period": 14},
+      "enabled": true
+    }
+  ],
+  "signals": {
+    "long_entry": {
+      "all": [
+        {"left": "ema_fast", "op": "cross_above", "right": {"factor": "ema_slow"}},
+        {"left": "rsi14", "op": ">=", "right": 50},
+        {"left": "vol_ratio", "op": ">=", "right": 1.05}
+      ]
+    },
+    "short_entry": {
+      "all": [
+        {"left": "ema_fast", "op": "cross_below", "right": {"factor": "ema_slow"}},
+        {"left": "rsi14", "op": "<=", "right": 50},
+        {"left": "vol_ratio", "op": ">=", "right": 1.05}
+      ]
+    },
+    "long_exit": {
+      "any": [
+        {"left": "ema_fast", "op": "cross_below", "right": {"factor": "ema_slow"}},
+        {"left": "rsi14", "op": "<=", "right": 42}
+      ]
+    },
+    "short_exit": {
+      "any": [
+        {"left": "ema_fast", "op": "cross_above", "right": {"factor": "ema_slow"}},
+        {"left": "rsi14", "op": ">=", "right": 58}
+      ]
+    }
+  },
+  "tags_note": "默认演示方案，仅用于功能展示，不构成投资建议。"
+}

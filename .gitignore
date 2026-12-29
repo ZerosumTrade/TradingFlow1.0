@@ -1,0 +1,43 @@
+# 运行期数据（可能包含用户配置与私密凭证）
+var/
+data/
+.env
+secrets.local.json
+**/secrets.local.json
+*.local.json
+
+# 构建与工具
+.venv/
+.tools/
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.spec.bak
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 日志
+*.jsonl
+*.log
+
+# 发布产物：仓库只保留源码；exe/zip/安装包请通过 GitHub Releases 分发
+release/
+
+# 历史补丁快照（含旧命名文件，体积较大；默认不随源码仓库上传，如需保留可移除本行）
+patches/
+
+# 其他本地临时文件
+*.tmp
+*.orig
+.coverage.*

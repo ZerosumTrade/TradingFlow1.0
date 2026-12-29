@@ -1,0 +1,14 @@
+{
+  "groups": [
+    {"id": "core", "name": "核心资产"},
+    {"id": "trend", "name": "趋势观察"},
+    {"id": "volatile", "name": "高波动"}
+  ],
+  "items": {
+    "BTC-USDT-SWAP": "core",
+    "ETH-USDT-SWAP": "core",
+    "SOL-USDT-SWAP": "trend",
+    "XRP-USDT-SWAP": "volatile",
+    "DOGE-USDT-SWAP": "volatile"
+  }
+}

@@ -1,0 +1,29 @@
+# TradingFlow · TradingFlow 交易终端 — Python 依赖清单
+# 适用：Python 3.9+（Windows 10/11 x64）。推荐直接使用仓库内 .venv，或：
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 说明：源码运行时只需要下面的「运行时依赖」；构建/测试/图标工具仅开发与打包环境需要。
+# 最终用户使用 release 下的绿色版或安装包时无需安装 Python 或任何依赖。
+#
+# 界面已从旧 Web 页面改为 **PySide6 原生桌面界面**（tradingflow/native/，默认 `python main.py`
+# 直接开原生窗口）；旧 web/ 静态资源、浏览器启动与足迹/orderflow 功能已移除。
+
+# ---------------------------------------------------------------------------
+# 运行时依赖（源码运行必需）
+# ---------------------------------------------------------------------------
+# PySide6：原生桌面界面（Qt Widgets / QPainter 自绘图表），默认启动方式必需。
+# 版本固定 6.8.3：与打包配置、Qt 插件收集及构建机 .venv 保持一致。
+PySide6==6.8.3
+# OKX 公共 WebSocket 为可选增强：use_websocket=true 且已安装时启用；缺失或连接失败
+# 会自动静默降级为 REST 轮询。REST / Paper / 回测 / 原生界面不依赖此包。
+websockets==13.1
+
+# ---------------------------------------------------------------------------
+# 构建 / 测试 / 品牌资源工具（开发、CI、打包环境；终端用户不需要）
+# ---------------------------------------------------------------------------
+# PyInstaller：打包绿色版（onedir）与安装源
+pyinstaller==6.11.1
+# pytest：离线单元测试与接口测试
+pytest==8.3.4
+# Pillow：scripts/make_icon.py 生成 assets/tradingflow.png / .ico / mark（运行期不使用）
+Pillow==11.0.0

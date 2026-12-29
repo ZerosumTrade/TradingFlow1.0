@@ -1,0 +1,29 @@
+{
+  "adapter": "paper",
+  "paper": {
+    "initial_balance": 100000.0,
+    "leverage": 5.0,
+    "taker_fee_rate": 0.0005,
+    "maker_fee_rate": 0.0002,
+    "time_scale": 12.0,
+    "tick_interval_ms": 250,
+    "slippage_bps": 0.8,
+    "target_spread_bps": 1.6,
+    "history_warmup": 120
+  },
+  "strategy": {
+    "auto_trading_default": false,
+    "poll_interval_ms": 500,
+    "signal_order_lots": 1.0,
+    "log_factors_every_bar": true,
+    "log_market_interval_ms": 3000,
+    "allow_reversal": true
+  },
+  "safety": {
+    "require_typed_confirmation": true,
+    "confirm_phrase": "ARM LIVE TRADING",
+    "real_money_env_var": "TRADINGFLOW_LIVE_CONFIRM",
+    "real_money_env_value": "YES",
+    "always_disarm_on_start": true
+  }
+}

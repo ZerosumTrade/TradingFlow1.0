@@ -1,0 +1,96 @@
+{
+  "default": "paper",
+  "adapters": {
+    "paper": {
+      "adapter_id": "paper",
+      "display_name": "Paper 模拟交易所",
+      "environment": "simulated",
+      "description": "内置纸面撮合所：合成行情、模拟账户与订单，不连接任何真实交易所。"
+    },
+    "okx": {
+      "adapter_id": "okx",
+      "display_name": "OKX 永续合约",
+      "environment": "demo",
+      "description": "OKX API v5 永续合约适配器；默认使用模拟盘（x-simulated-trading: 1）。",
+      "api_region": "global",
+      "endpoints": {
+        "demo": {
+          "rest": "https://openapi.okx.com",
+          "ws_public": "wss://wspap.okx.com/ws/v5/public?brokerId=9999",
+          "ws_private": "wss://wspap.okx.com/ws/v5/private?brokerId=9999"
+        },
+        "live": {
+          "rest": "https://openapi.okx.com",
+          "ws_public": "wss://ws.okx.com/ws/v5/public",
+          "ws_private": "wss://ws.okx.com/ws/v5/private"
+        }
+      },
+      "region_endpoints": {
+        "us": {
+          "demo": {
+            "rest": "https://us.okx.com",
+            "ws_public": "wss://wsuspap.okx.com/ws/v5/public",
+            "ws_private": "wss://wsuspap.okx.com/ws/v5/private"
+          },
+          "live": {
+            "rest": "https://us.okx.com",
+            "ws_public": "wss://wsus.okx.com/ws/v5/public",
+            "ws_private": "wss://wsus.okx.com/ws/v5/private"
+          }
+        },
+        "eea": {
+          "demo": {
+            "rest": "https://eea.okx.com",
+            "ws_public": "wss://wseeapap.okx.com/ws/v5/public",
+            "ws_private": "wss://wseeapap.okx.com/ws/v5/private"
+          },
+          "live": {
+            "rest": "https://eea.okx.com",
+            "ws_public": "wss://wseea.okx.com/ws/v5/public",
+            "ws_private": "wss://wseea.okx.com/ws/v5/private"
+          }
+        }
+      },
+      "credential_env": {
+        "demo": {
+          "api_key": "OKX_DEMO_API_KEY",
+          "api_secret": "OKX_DEMO_API_SECRET",
+          "passphrase": "OKX_DEMO_API_PASSPHRASE"
+        },
+        "live": {
+          "api_key": "OKX_API_KEY",
+          "api_secret": "OKX_API_SECRET",
+          "passphrase": "OKX_API_PASSPHRASE"
+        }
+      },
+      "td_mode": "cross",
+      "pos_mode": "auto",
+      "proxy": "auto",
+      "use_websocket": false,
+      "timeout_sec": 10,
+      "recv_window_ms": 30000,
+      "instruments_ttl_sec": 3600,
+      "rate_limit": {
+        "public_per_2s": 18,
+        "private_per_2s": 8
+      },
+      "network_transport": {
+        "enabled": true,
+        "route_mode": "auto",
+        "request_deadline_sec": 1.8,
+        "route_race_timeout_sec": 0.45,
+        "proxy_probe_budget_sec": 0.45,
+        "proxy_refresh_sec": 60,
+        "dns_cache_sec": 300,
+        "force_ipv4": true,
+        "stale_get_retries": 1,
+        "connect_parallel": true,
+        "time_sync_samples": 3,
+        "time_sync_interval_sec": 600,
+        "time_offset_threshold_ms": 30000,
+        "ws_dynamic_subscriptions": true,
+        "rate_limit_enabled": true
+      }
+    }
+  }
+}

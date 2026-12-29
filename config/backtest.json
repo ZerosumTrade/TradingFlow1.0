@@ -1,0 +1,12 @@
+{
+  "initial_balance": 100000.0,
+  "fee_rate": 0.0005,
+  "slippage_bps": 2.0,
+  "position_size_pct": 25.0,
+  "leverage": 5.0,
+  "bars": 600,
+  "default_timeframe": "15m",
+  "source": null,
+  "max_equity_points": 400,
+  "risk_free_rate": 0.0
+}

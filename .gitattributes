@@ -1,0 +1,10 @@
+# Normalize text line endings; keep binary assets untouched.
+* text=auto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.exe binary
+*.cer binary

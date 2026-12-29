@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "name": "TradingFlow Community Indicators",
+  "version": "1.0",
+  "description": "v5.0 社区指标库：Pine Script v6 子集 + JSON 公式；仅本地只读，可在因子公式/自定义指标/因子库中引用。",
+  "count": 23,
+  "entries": [
+    {
+      "id": "supertrend_atr",
+      "name": "SuperTrend ATR",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "基于 ATR 的 SuperTrend 趋势跟踪：ATR 未就绪（前 atrLen-1 根）为 na，ATR 首次就绪时以 basicUpper/basicLower 初始化上下轨；收盘突破上轨转多（trend=1）、跌破下轨转空（trend=-1）。",
+      "tags": [
+        "趋势",
+        "ATR",
+        "SuperTrend",
+        "跟踪止损"
+      ],
+      "pine_code": "//@version=6\nindicator(\"SuperTrend ATR\", overlay=true)\natrLen = input.int(10, \"ATR 周期\", minval=1, maxval=100)\nmult = input.float(3.0, \"ATR 倍数\", minval=0.1, maxval=10.0, step=0.1)\nmid = (high + low) / 2\natr = ta.atr(atrLen)\nvar float upperBand = na\nvar float lowerBand = na\nvar int trend = -1\nbasicUpper = mid + mult * atr\nbasicLower = mid - mult * atr\nupperBand := basicUpper < upperBand[1] or close[1] > upperBand[1] ? basicUpper : upperBand[1]\nlowerBand := basicLower > lowerBand[1] or close[1] < lowerBand[1] ? basicLower : lowerBand[1]\nif not na(atr) and na(upperBand[1])\n    upperBand := basicUpper\n    lowerBand := basicLower\ntrend := close > upperBand ? 1 : close < lowerBand ? -1 : trend\nsupertrend = trend == 1 ? lowerBand : upperBand\nplot(supertrend, title=\"SuperTrend\", color=color.green, linewidth=2)\n",
+      "inputs": [
+        {
+          "name": "atrLen",
+          "title": "ATR 周期",
+          "type": "int",
+          "default": 10,
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "ATR 倍数",
+          "type": "float",
+          "default": 3.0,
+          "min": 0.1,
+          "max": 10.0,
+          "step": 0.1
+        }
+      ],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 1,
+      "source": "community"
+    },
+    {
+      "id": "supertrend_direction",
+      "name": "SuperTrend 方向",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "与 SuperTrend ATR 相同的上下轨规则，输出趋势方向：1=多头、-1=空头；ATR 未就绪前保持 -1。",
+      "tags": [
+        "趋势",
+        "方向",
+        "SuperTrend"
+      ],
+      "pine_code": "//@version=6\nindicator(\"SuperTrend 方向\", overlay=false)\natrLen = input.int(10, \"ATR 周期\", minval=1, maxval=100)\nmult = input.float(3.0, \"ATR 倍数\", minval=0.1, maxval=10.0, step=0.1)\nmid = (high + low) / 2\natr = ta.atr(atrLen)\nvar float upperBand = na\nvar float lowerBand = na\nvar int trend = -1\nbasicUpper = mid + mult * atr\nbasicLower = mid - mult * atr\nupperBand := basicUpper < upperBand[1] or close[1] > upperBand[1] ? basicUpper : upperBand[1]\nlowerBand := basicLower > lowerBand[1] or close[1] < lowerBand[1] ? basicLower : lowerBand[1]\nif not na(atr) and na(upperBand[1])\n    upperBand := basicUpper\n    lowerBand := basicLower\ntrend := close > upperBand ? 1 : close < lowerBand ? -1 : trend\nsupertrend = trend == 1 ? lowerBand : upperBand\nplot(trend, title=\"趋势\", color=color.orange, linewidth=2)\n",
+      "inputs": [
+        {
+          "name": "atrLen",
+          "title": "ATR 周期",
+          "type": "int",
+          "default": 10,
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "ATR 倍数",
+          "type": "float",
+          "default": 3.0,
+          "min": 0.1,
+          "max": 10.0,
+          "step": 0.1
+        }
+      ],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 2,
+      "source": "community"
+    },
+    {
+      "id": "ichimoku_cloud",
+      "name": "Ichimoku Cloud",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "一目均衡表：转换线/基准线（高低点中值）与先行A/先行B（当前值，不做右移）。",
+      "tags": [
+        "趋势",
+        "一目均衡",
+        "云图"
+      ],
+      "inputs": [
+        {
+          "name": "tenkanLen",
+          "title": "转换周期",
+          "type": "int",
+          "default": 9,
+          "min": 2,
+          "max": 60,
+          "step": 1
+        },
+        {
+          "name": "kijunLen",
+          "title": "基准周期",
+          "type": "int",
+          "default": 26,
+          "min": 2,
+          "max": 120,
+          "step": 1
+        },
+        {
+          "name": "senkouLen",
+          "title": "先行周期",
+          "type": "int",
+          "default": 52,
+          "min": 2,
+          "max": 200,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Ichimoku Cloud\", overlay=true)\ntenkanLen = input.int(9, \"转换周期\", minval=2, maxval=60)\nkijunLen = input.int(26, \"基准周期\", minval=2, maxval=120)\nsenkouLen = input.int(52, \"先行周期\", minval=2, maxval=200)\ntenkan = (ta.highest(high, tenkanLen) + ta.lowest(low, tenkanLen)) / 2\nkijun = (ta.highest(high, kijunLen) + ta.lowest(low, kijunLen)) / 2\nspanA = (tenkan + kijun) / 2\nspanB = (ta.highest(high, senkouLen) + ta.lowest(low, senkouLen)) / 2\nplot(tenkan, title=\"转换线\", color=color.blue)\nplot(kijun, title=\"基准线\", color=color.red)\nplot(spanA, title=\"先行A\", color=color.green)\nplot(spanB, title=\"先行B\", color=color.orange)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 3,
+      "source": "community"
+    },
+    {
+      "id": "adx_dmi",
+      "name": "ADX / DMI",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "动量",
+      "description": "Wilder 平滑的方向运动指标：ADX 衡量趋势强度，+DI/-DI 衡量多空方向力度（0–100）。",
+      "tags": [
+        "趋势强度",
+        "DMI",
+        "ADX",
+        "Wilder"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "ADX 周期",
+          "type": "int",
+          "default": 14,
+          "min": 2,
+          "max": 50,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"ADX DMI\", overlay=false)\nlen = input.int(14, \"ADX 周期\", minval=2, maxval=50)\nup = ta.change(high)\ndown = -ta.change(low)\nplusDM = not na(up) and not na(down) and up > down and up > 0 ? up : 0\nminusDM = not na(up) and not na(down) and down > up and down > 0 ? down : 0\ntr = ta.tr()\natr = ta.rma(tr, len)\nplusDI = atr > 0 ? 100 * ta.rma(plusDM, len) / atr : na\nminusDI = atr > 0 ? 100 * ta.rma(minusDM, len) / atr : na\ndxDen = plusDI + minusDI\ndx = not na(dxDen) and dxDen > 0 ? 100 * math.abs(plusDI - minusDI) / dxDen : na\nadx = ta.rma(dx, len)\nplot(adx, title=\"ADX\", color=color.orange)\nplot(plusDI, title=\"+DI\", color=color.green)\nplot(minusDI, title=\"-DI\", color=color.red)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 4,
+      "source": "community"
+    },
+    {
+      "id": "parabolic_sar",
+      "name": "Parabolic SAR",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "抛物线转向指标：按加速因子逐步跟踪极值，价格穿越 SAR 时切换趋势；首根以收盘价初始化。",
+      "tags": [
+        "趋势",
+        "反转",
+        "跟踪止损",
+        "SAR"
+      ],
+      "inputs": [
+        {
+          "name": "step",
+          "title": "起始步长",
+          "type": "float",
+          "default": 0.02,
+          "min": 0.001,
+          "max": 0.2,
+          "step": 0.001
+        },
+        {
+          "name": "inc",
+          "title": "加速因子",
+          "type": "float",
+          "default": 0.02,
+          "min": 0.001,
+          "max": 0.2,
+          "step": 0.001
+        },
+        {
+          "name": "maxaf",
+          "title": "最大加速",
+          "type": "float",
+          "default": 0.2,
+          "min": 0.01,
+          "max": 1.0,
+          "step": 0.01
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Parabolic SAR\", overlay=true)\nstep = input.float(0.02, \"起始步长\", minval=0.001, maxval=0.2, step=0.001)\ninc = input.float(0.02, \"加速因子\", minval=0.001, maxval=0.2, step=0.001)\nmaxaf = input.float(0.2, \"最大加速\", minval=0.01, maxval=1.0, step=0.01)\nvar float sar = na\nvar float ep = na\nvar float af = na\nvar int trend = 1\nif na(sar)\n    sar := close\n    ep := close\n    af := step\n    trend := 1\nelse\n    sar := sar + af * (ep - sar)\n    if trend == 1\n        if high > ep\n            ep := high\n            af := math.min(af + inc, maxaf)\n        if low < sar\n            trend := -1\n            sar := ep\n            ep := low\n            af := step\n    else\n        if low < ep\n            ep := low\n            af := math.min(af + inc, maxaf)\n        if high > sar\n            trend := 1\n            sar := ep\n            ep := high\n            af := step\nplot(sar, title=\"SAR\", color=color.orange)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 5,
+      "source": "community"
+    },
+    {
+      "id": "keltner_channels",
+      "name": "Keltner Channels",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "通道",
+      "description": "Keltner 通道：EMA 中轨 ± ATR×倍数，用于衡量趋势通道与突破。",
+      "tags": [
+        "通道",
+        "波动",
+        "EMA",
+        "ATR"
+      ],
+      "inputs": [
+        {
+          "name": "emaLen",
+          "title": "EMA 周期",
+          "type": "int",
+          "default": 20,
+          "min": 2,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "atrLen",
+          "title": "ATR 周期",
+          "type": "int",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "通道倍数",
+          "type": "float",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 5.0,
+          "step": 0.1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Keltner Channels\", overlay=true)\nemaLen = input.int(20, \"EMA 周期\", minval=2, maxval=100)\natrLen = input.int(10, \"ATR 周期\", minval=1, maxval=50)\nmult = input.float(2.0, \"通道倍数\", minval=0.5, maxval=5.0, step=0.1)\nbasis = ta.ema(close, emaLen)\natr = ta.atr(atrLen)\nplot(basis + mult * atr, title=\"上轨\", color=color.red)\nplot(basis, title=\"中轨\", color=color.blue)\nplot(basis - mult * atr, title=\"下轨\", color=color.green)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 6,
+      "source": "community"
+    },
+    {
+      "id": "donchian_channels",
+      "name": "Donchian Channels",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "通道",
+      "description": "唐奇安通道：最近 N 根最高价/最低价及其中值，常用于突破策略。",
+      "tags": [
+        "通道",
+        "突破",
+        "最高价",
+        "最低价"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "通道周期",
+          "type": "int",
+          "default": 20,
+          "min": 2,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Donchian Channels\", overlay=true)\nlen = input.int(20, \"通道周期\", minval=2, maxval=100)\nupper = ta.highest(high, len)\nlower = ta.lowest(low, len)\nmid = (upper + lower) / 2\nplot(upper, title=\"上轨\", color=color.red)\nplot(mid, title=\"中轨\", color=color.blue)\nplot(lower, title=\"下轨\", color=color.green)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 7,
+      "source": "community"
+    },
+    {
+      "id": "chandelier_exit",
+      "name": "Chandelier Exit",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "通道",
+      "description": "吊灯止损：N 根最高价/最低价 ± ATR×倍数，给出多头与空头移动止损位。",
+      "tags": [
+        "通道",
+        "止损",
+        "ATR",
+        "趋势"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "回看周期",
+          "type": "int",
+          "default": 22,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "ATR 倍数",
+          "type": "float",
+          "default": 3.0,
+          "min": 0.5,
+          "max": 10.0,
+          "step": 0.1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Chandelier Exit\", overlay=true)\nlen = input.int(22, \"回看周期\", minval=5, maxval=100)\nmult = input.float(3.0, \"ATR 倍数\", minval=0.5, maxval=10.0, step=0.1)\nhh = ta.highest(high, len)\nll = ta.lowest(low, len)\natr = ta.atr(len)\nplot(hh - mult * atr, title=\"多头止损\", color=color.green)\nplot(ll + mult * atr, title=\"空头止损\", color=color.red)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 8,
+      "source": "community"
+    },
+    {
+      "id": "ttm_squeeze",
+      "name": "TTM Squeeze",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "波动",
+      "description": "波动压缩：布林带宽 / Keltner 带宽的挤压比（<1 表示挤压）与收盘价相对 SMA 的动量。",
+      "tags": [
+        "波动",
+        "挤压",
+        "布林",
+        "Keltner"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "通道周期",
+          "type": "int",
+          "default": 20,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "带宽倍数",
+          "type": "float",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 5.0,
+          "step": 0.1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"TTM Squeeze\", overlay=false)\nlen = input.int(20, \"通道周期\", minval=5, maxval=100)\nmult = input.float(2.0, \"带宽倍数\", minval=0.5, maxval=5.0, step=0.1)\nbasis = ta.sma(close, len)\ndev = mult * ta.stdev(close, len)\nbbUpper = basis + dev\nbbLower = basis - dev\ntr = ta.tr()\natr = ta.rma(tr, len)\nkcUpper = basis + mult * atr\nkcLower = basis - mult * atr\nbbWidth = bbUpper - bbLower\nkcWidth = kcUpper - kcLower\nsqueezeRatio = kcWidth > 0 ? bbWidth / kcWidth : na\nmomentum = close - basis\nplot(momentum, title=\"动量\", color=color.blue)\nplot(squeezeRatio, title=\"挤压比\", color=color.orange)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 9,
+      "source": "community"
+    },
+    {
+      "id": "vwap_bands",
+      "name": "VWAP Bands",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "量价",
+      "description": "累计 VWAP（hlc3×volume 累计 / volume 累计）与 ± 标准差带宽。",
+      "tags": [
+        "量价",
+        "VWAP",
+        "成交量",
+        "通道"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "标准差周期",
+          "type": "int",
+          "default": 20,
+          "min": 5,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "mult",
+          "title": "带宽倍数",
+          "type": "float",
+          "default": 2.0,
+          "min": 0.5,
+          "max": 5.0,
+          "step": 0.1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"VWAP Bands\", overlay=true)\nlen = input.int(20, \"标准差周期\", minval=5, maxval=100)\nmult = input.float(2.0, \"带宽倍数\", minval=0.5, maxval=5.0, step=0.1)\nvwap = ta.cum(hlc3 * volume) / ta.cum(volume)\ndev = ta.stdev(close, len)\nplot(vwap, title=\"VWAP\", color=color.blue)\nplot(vwap + mult * dev, title=\"上轨\", color=color.red)\nplot(vwap - mult * dev, title=\"下轨\", color=color.green)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 10,
+      "source": "community"
+    },
+    {
+      "id": "hull_ma",
+      "name": "Hull MA",
+      "kind": "overlay",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "Hull 移动平均：2×WMA(n/2) − WMA(n) 后再做 WMA(√n)，平滑且滞后低。",
+      "tags": [
+        "趋势",
+        "均线",
+        "HMA",
+        "WMA"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "HMA 周期",
+          "type": "int",
+          "default": 20,
+          "min": 4,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Hull MA\", overlay=true)\nlen = input.int(20, \"HMA 周期\", minval=4, maxval=100)\nhalf = math.round(len / 2)\nsqrtLen = math.round(math.sqrt(len))\nwmaHalf = ta.wma(close, half)\nwmaFull = ta.wma(close, len)\nraw = 2 * wmaHalf - wmaFull\nhma = ta.wma(raw, sqrtLen)\nplot(hma, title=\"HMA\", color=color.purple)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 11,
+      "source": "community"
+    },
+    {
+      "id": "stoch_rsi",
+      "name": "Stochastic RSI",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "动量",
+      "description": "随机 RSI：RSI 在最近 N 根区间的相对位置，再做 K/D 平滑（0–100）。",
+      "tags": [
+        "动量",
+        "RSI",
+        "随机指标",
+        "Stoch"
+      ],
+      "inputs": [
+        {
+          "name": "rsiLen",
+          "title": "RSI 周期",
+          "type": "int",
+          "default": 14,
+          "min": 2,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "name": "stochLen",
+          "title": "随机周期",
+          "type": "int",
+          "default": 14,
+          "min": 2,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "name": "kLen",
+          "title": "K 平滑",
+          "type": "int",
+          "default": 3,
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        {
+          "name": "dLen",
+          "title": "D 平滑",
+          "type": "int",
+          "default": 3,
+          "min": 1,
+          "max": 20,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Stochastic RSI\", overlay=false)\nrsiLen = input.int(14, \"RSI 周期\", minval=2, maxval=50)\nstochLen = input.int(14, \"随机周期\", minval=2, maxval=50)\nkLen = input.int(3, \"K 平滑\", minval=1, maxval=20)\ndLen = input.int(3, \"D 平滑\", minval=1, maxval=20)\nrsiVal = ta.rsi(close, rsiLen)\nlowestRsi = ta.lowest(rsiVal, stochLen)\nhighestRsi = ta.highest(rsiVal, stochLen)\nrangeRsi = highestRsi - lowestRsi\nstoch = rangeRsi > 0 ? (rsiVal - lowestRsi) / rangeRsi : (na(rangeRsi) ? na : 50)\nk = ta.sma(stoch, kLen) * 100\nd = ta.sma(k, dLen)\nplot(k, title=\"K\", color=color.blue)\nplot(d, title=\"D\", color=color.orange)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 12,
+      "source": "community"
+    },
+    {
+      "id": "trix",
+      "name": "TRIX",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "动量",
+      "description": "三重指数平滑平均的变化率（%），再叠加 EMA 信号线；过滤短期噪声。",
+      "tags": [
+        "动量",
+        "TRIX",
+        "EMA",
+        "变化率"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "TRIX 周期",
+          "type": "int",
+          "default": 15,
+          "min": 2,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "name": "sigLen",
+          "title": "信号周期",
+          "type": "int",
+          "default": 9,
+          "min": 1,
+          "max": 50,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"TRIX\", overlay=false)\nlen = input.int(15, \"TRIX 周期\", minval=2, maxval=100)\nsigLen = input.int(9, \"信号周期\", minval=1, maxval=50)\ne1 = ta.ema(close, len)\ne2 = ta.ema(e1, len)\ne3 = ta.ema(e2, len)\ntrixVal = e3[1] > 0 ? (e3 - e3[1]) / e3[1] * 100 : na\nsignal = ta.ema(trixVal, sigLen)\nplot(trixVal, title=\"TRIX\", color=color.blue)\nplot(signal, title=\"信号\", color=color.orange)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 13,
+      "source": "community"
+    },
+    {
+      "id": "aroon",
+      "name": "Aroon",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "趋势",
+      "description": "Aroon Up/Down：距最近 N+1 根最高价/最低价经历的 bar 数，衡量趋势新鲜度（0–100）。",
+      "tags": [
+        "趋势",
+        "Aroon",
+        "新高",
+        "新低"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "Aroon 周期",
+          "type": "int",
+          "default": 14,
+          "min": 2,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Aroon\", overlay=false)\nlen = input.int(14, \"Aroon 周期\", minval=2, maxval=100)\nupBars = ta.highestbars(high, len + 1)\ndownBars = ta.lowestbars(low, len + 1)\nup = not na(upBars) ? 100 * (len + upBars) / len : na\ndown = not na(downBars) ? 100 * (len + downBars) / len : na\nplot(up, title=\"Aroon Up\", color=color.green)\nplot(down, title=\"Aroon Down\", color=color.red)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 14,
+      "source": "community"
+    },
+    {
+      "id": "elder_ray",
+      "name": "Elder Ray",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "动量",
+      "description": "Elder 射线：最高价/最低价相对 EMA(13) 的偏离（Bull Power / Bear Power）。",
+      "tags": [
+        "动量",
+        "Elder Ray",
+        "EMA",
+        "多空力量"
+      ],
+      "inputs": [
+        {
+          "name": "len",
+          "title": "EMA 周期",
+          "type": "int",
+          "default": 13,
+          "min": 2,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"Elder Ray\", overlay=false)\nlen = input.int(13, \"EMA 周期\", minval=2, maxval=100)\nema = ta.ema(close, len)\nbull = high - ema\nbear = low - ema\nplot(bull, title=\"Bull Power\", color=color.green)\nplot(bear, title=\"Bear Power\", color=color.red)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 15,
+      "source": "community"
+    },
+    {
+      "id": "qqe",
+      "name": "QQE",
+      "kind": "oscillator",
+      "engine": "pine",
+      "category": "动量",
+      "description": "简化 QQE：RSI 平滑线及其 ± ATR(RSI) × 倍数 通道（ATR(RSI) 为 RSI 平滑线变化的 EMA）。",
+      "tags": [
+        "动量",
+        "QQE",
+        "RSI",
+        "通道"
+      ],
+      "inputs": [
+        {
+          "name": "rsiLen",
+          "title": "RSI 周期",
+          "type": "int",
+          "default": 14,
+          "min": 2,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "name": "smooth",
+          "title": "平滑周期",
+          "type": "int",
+          "default": 5,
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        {
+          "name": "factor",
+          "title": "ATR 倍数",
+          "type": "float",
+          "default": 4.236,
+          "min": 0.5,
+          "max": 10.0,
+          "step": 0.1
+        }
+      ],
+      "pine_code": "//@version=6\nindicator(\"QQE\", overlay=false)\nrsiLen = input.int(14, \"RSI 周期\", minval=2, maxval=50)\nsmooth = input.int(5, \"平滑周期\", minval=1, maxval=20)\nfactor = input.float(4.236, \"ATR 倍数\", minval=0.5, maxval=10.0, step=0.1)\nrsiVal = ta.rsi(close, rsiLen)\nrsiMa = ta.ema(rsiVal, smooth)\nrsiChange = math.abs(rsiMa - rsiMa[1])\natrRsi = ta.ema(rsiChange, smooth)\nupper = rsiMa + factor * atrRsi\nlower = rsiMa - factor * atrRsi\nplot(rsiMa, title=\"QQE\", color=color.blue)\nplot(upper, title=\"上轨\", color=color.red)\nplot(lower, title=\"下轨\", color=color.green)\n",
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 16,
+      "source": "community"
+    },
+    {
+      "id": "dual_ema_overlay",
+      "name": "双均线 EMA",
+      "kind": "overlay",
+      "engine": "formula",
+      "category": "趋势",
+      "description": "EMA5 与 EMA20 双线叠加，观察快慢线交叉与排列。",
+      "tags": [
+        "趋势",
+        "均线",
+        "EMA",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "EMA5",
+          "expr": "ema(close, 5)",
+          "color": "#F0B969"
+        },
+        {
+          "name": "EMA20",
+          "expr": "ema(close, 20)",
+          "color": "#6DA9FF"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 17,
+      "source": "community"
+    },
+    {
+      "id": "ema_spread",
+      "name": "EMA 差",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "动量",
+      "description": "快慢 EMA 差值相对收盘价的百分比，衡量动量方向与强度。",
+      "tags": [
+        "动量",
+        "EMA",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "EMA差",
+          "expr": "(ema(close, 9) - ema(close, 21)) / close * 100",
+          "color": "#F0B969"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 18,
+      "source": "community"
+    },
+    {
+      "id": "rsi_momentum",
+      "name": "RSI 动量",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "动量",
+      "description": "RSI(14) 相对 50 中轴的偏离（-50–50），正值偏多、负值偏空。",
+      "tags": [
+        "动量",
+        "RSI",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "RSI动量",
+          "expr": "rsi(close, 14) - 50",
+          "color": "#C084FC"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 19,
+      "source": "community"
+    },
+    {
+      "id": "bollinger_bandwidth",
+      "name": "布林带宽",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "波动",
+      "description": "布林带宽度（4×总体标准差）占中轨的百分比，衡量波动压缩/扩张。",
+      "tags": [
+        "波动",
+        "布林",
+        "带宽",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "带宽",
+          "expr": "(2 * std(close, 20)) / ma(close, 20) * 100",
+          "color": "#22D3EE"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 20,
+      "source": "community"
+    },
+    {
+      "id": "atr_percent",
+      "name": "ATR 波动率",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "波动",
+      "description": "ATR(14) 占收盘价百分比，跨品种可比较的波动率指标。",
+      "tags": [
+        "波动",
+        "ATR",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "ATR%",
+          "expr": "atr(14) / close * 100",
+          "color": "#F06468"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 21,
+      "source": "community"
+    },
+    {
+      "id": "price_volume_momentum",
+      "name": "量价动量",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "量价",
+      "description": "实体涨跌幅（%）乘以相对 20 日均量的放量倍数，衡量量价配合。",
+      "tags": [
+        "量价",
+        "成交量",
+        "动量",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "量价动量",
+          "expr": "(close - open) / close * 100 * volume / ma(volume, 20)",
+          "color": "#27C98C"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 22,
+      "source": "community"
+    },
+    {
+      "id": "macd_histogram",
+      "name": "MACD 柱",
+      "kind": "oscillator",
+      "engine": "formula",
+      "category": "动量",
+      "description": "EMA12 − EMA26 的快线差值（常见 MACD 柱/DIF 的直观近似）。",
+      "tags": [
+        "动量",
+        "MACD",
+        "EMA",
+        "JSON公式"
+      ],
+      "formulas": [
+        {
+          "name": "MACD柱",
+          "expr": "ema(close, 12) - ema(close, 26)",
+          "color": "#E5B94E"
+        }
+      ],
+      "inputs": [],
+      "author": "TradingFlow Community",
+      "version": "1.0",
+      "order": 23,
+      "source": "community"
+    }
+  ]
+}

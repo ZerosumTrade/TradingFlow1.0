@@ -1,0 +1,45 @@
+{
+  "active": "synthetic",
+  "sources": {
+    "synthetic": {
+      "source_id": "synthetic",
+      "display_name": "Synthetic 合成研究行情",
+      "description": "离线、可复现的研究行情；仅用于演示与测试，不代表真实市场。",
+      "seed": 20261224,
+      "bars": 600
+    },
+    "jsonfile": {
+      "source_id": "jsonfile",
+      "display_name": "JSON 本地行情库",
+      "description": "读取 <dir>/<symbol>_<timeframe>.json 中的 K 线数组。",
+      "dir": "market_data/json",
+      "is_demo": false
+    },
+    "sqlite": {
+      "source_id": "sqlite",
+      "display_name": "SQLite 本地 K 线数据库",
+      "description": "读取本地 SQLite 的 klines 表；表结构见 docs/03-extension-interfaces.md。",
+      "path": "market_data/klines.sqlite3",
+      "table": "klines",
+      "is_demo": false
+    },
+    "http": {
+      "source_id": "http",
+      "display_name": "HTTP 远程行情库",
+      "description": "通过 JSON over HTTP 查询远程 K 线服务（GET {base_url}/klines）。",
+      "base_url": "https://market-data.example.com/api/v1",
+      "klines_path": "/klines",
+      "token_env": "TRADINGFLOW_MARKET_TOKEN",
+      "timeout_sec": 8,
+      "is_demo": false
+    },
+    "okx": {
+      "source_id": "okx",
+      "display_name": "OKX 实盘行情（同步实盘）",
+      "description": "OKX 公共行情接口（/market/candles + /history-candles）：回测使用已收盘 K 线并自动同步实盘；支持全部历史分页（安全上限 30 万根）；无需 API Key。",
+      "environment": "live",
+      "proxy": "auto",
+      "is_demo": false
+    }
+  }
+}

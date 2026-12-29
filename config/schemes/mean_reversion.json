@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "mean_reversion",
+  "name": "布林回归",
+  "description": "价格触及布林带外轨且短周期 RSI 极值时，博弈向中轨均值回归；适合震荡行情。",
+  "enabled": true,
+  "timeframe": "15m",
+  "symbols": ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "ADA-USDT-SWAP"],
+  "tags": ["均值回归", "布林带", "RSI"],
+  "factors": [
+    {
+      "id": "bb_pct_b",
+      "name": "布林 %B(20,2)",
+      "kind": "builtin",
+      "indicator": "bb_percent_b",
+      "params": {"period": 20, "mult": 2.0},
+      "enabled": true
+    },
+    {
+      "id": "bb_width",
+      "name": "布林带宽(20,2)",
+      "kind": "builtin",
+      "indicator": "bb_width",
+      "params": {"period": 20, "mult": 2.0},
+      "enabled": true
+    },
+    {
+      "id": "rsi7",
+      "name": "RSI(7)",
+      "kind": "builtin",
+      "indicator": "rsi",
+      "params": {"period": 7, "source": "close"},
+      "enabled": true
+    },
+    {
+      "id": "vol_ratio",
+      "name": "量比(20)",
+      "kind": "builtin",
+      "indicator": "volume_ratio",
+      "params": {"period": 20},
+      "enabled": true
+    },
+    {
+      "id": "atr14",
+      "name": "ATR(14)",
+      "kind": "builtin",
+      "indicator": "atr",
+      "params": {"period": 14},
+      "enabled": true
+    }
+  ],
+  "signals": {
+    "long_entry": {
+      "all": [
+        {"left": "bb_pct_b", "op": "<=", "right": 0.08},
+        {"left": "rsi7", "op": "<=", "right": 32}
+      ]
+    },
+    "short_entry": {
+      "all": [
+        {"left": "bb_pct_b", "op": ">=", "right": 0.92},
+        {"left": "rsi7", "op": ">=", "right": 68}
+      ]
+    },
+    "long_exit": {
+      "any": [
+        {"left": "bb_pct_b", "op": ">=", "right": 0.50},
+        {"left": "rsi7", "op": ">=", "right": 55}
+      ]
+    },
+    "short_exit": {
+      "any": [
+        {"left": "bb_pct_b", "op": "<=", "right": 0.50},
+        {"left": "rsi7", "op": "<=", "right": 45}
+      ]
+    }
+  },
+  "tags_note": "默认演示方案，仅用于功能展示，不构成投资建议。"
+}

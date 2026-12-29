@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="7" failures="0" skipped="0" tests="7" time="2.882" timestamp="2026-12-29T00:08:28.047129+08:00" hostname="Taky"><testcase classname="" name="tests.test_ai_studio" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_ai_studio' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_ai_studio.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_ai_studio.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_api" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_api' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_api.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_api.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_native_strategy_lab" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_native_strategy_lab' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_native_strategy_lab.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_native_strategy_lab.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_strategy_api" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_strategy_api' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_strategy_api.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_strategy_api.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_strategy_optimization" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_strategy_optimization' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_strategy_optimization.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_strategy_optimization.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_strategy_portfolio" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_strategy_portfolio' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_strategy_portfolio.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_strategy_portfolio.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="tests.test_strategy_replay" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_strategy_replay' has this __file__ attribute:
+  E:\Workcore\polaris-quant\patches\strategy-lab-v5.3\files\tests\test_strategy_replay.py
+which is not the same as the test file we want to collect:
+  E:\Workcore\polaris-quant\tests\test_strategy_replay.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase></testsuite></testsuites>

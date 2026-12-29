@@ -1,0 +1,36 @@
+# UTF-8
+# PyInstaller Windows 版本资源（VSVersionInfo）。随 TradingFlow.exe 嵌入。
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          u'080404b0',
+          [
+            StringStruct(u'CompanyName', u'TakyTokoya'),
+            StringStruct(u'FileDescription', u'TradingFlow v5.5 - TradingFlow 交易终端 (TakyTokoya Release)'),
+            StringStruct(u'FileVersion', u'1.0.0'),
+            StringStruct(u'InternalName', u'TradingFlow'),
+            StringStruct(u'LegalCopyright', u'Copyright (c) 2026 TakyTokoya. TradingFlow - For research and education only.'),
+            StringStruct(u'LegalTrademarks', u'TradingFlow by TakyTokoya'),
+            StringStruct(u'OriginalFilename', u'TradingFlow.exe'),
+            StringStruct(u'ProductName', u'TradingFlow'),
+            StringStruct(u'ProductVersion', u'1.0.0'),
+            StringStruct(u'Comments', u'v5.5 · 发行/签名：TakyTokoya · 策略驱动的本地量化研究、回测与受控交易终端。仅供研究/学习，不构成投资建议。')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct(u'Translation', [2052, 1200])])
+  ]
+)
